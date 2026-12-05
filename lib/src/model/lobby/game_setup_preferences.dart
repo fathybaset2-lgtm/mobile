@@ -116,7 +116,7 @@ sealed class const GameSetupPrefs._() with _$GameSetupPrefs implements Serializa
 
 const kDefaultRatingDelta = (-500, 500);
 
-const kSubtractingRatingRange = [-500, -450, -400, -350, -300, -250, -200, -150, -100, -50, 0];
+const kSubtractingRatingRange = [-500, -450, -400, -350, -300, -250, -200, -150, -100, -50, 0, 50, 100];
 
 const kAddingRatingRange = [0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500];
 

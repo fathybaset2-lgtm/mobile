@@ -173,7 +173,7 @@ class const CreateGameWidget({
                   container: true,
                   button: true,
                   label:
-                      '${context.l10n.ratingFilter}: ${canUseRatingRange ? '${playPrefs.customRatingDelta.$1 == 0 ? '-' : ''}${playPrefs.customRatingDelta.$1} / +${playPrefs.customRatingDelta.$2}' : '-500 / +500'}',
+                      '${context.l10n.ratingFilter}: ${canUseRatingRange ? '${playPrefs.customRatingDelta.$1 > 0 ? '+' : (playPrefs.customRatingDelta.$1 == 0 ? '-' : '')}${playPrefs.customRatingDelta.$1} / +${playPrefs.customRatingDelta.$2}' : '-500 / +500'}',
                   excludeSemantics: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -229,7 +229,7 @@ class const CreateGameWidget({
                             : () => _showDisabledRatingRangeExplanation(context),
                         label: canUseRatingRange
                             ? Text(
-                                '${playPrefs.customRatingDelta.$1 == 0 ? '-' : ''}${playPrefs.customRatingDelta.$1} / +${playPrefs.customRatingDelta.$2}',
+                                '${playPrefs.customRatingDelta.$1 > 0 ? '+' : (playPrefs.customRatingDelta.$1 == 0 ? '-' : '')}${playPrefs.customRatingDelta.$1} / +${playPrefs.customRatingDelta.$2}',
                               )
                             : const Text('-500 / +500'),
                       ),

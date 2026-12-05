@@ -57,7 +57,7 @@ class _PlayRatingRangeState() extends State<PlayRatingRange> {
                         ? (num value) {
                             widget.onRatingDeltaChange(
                               value.toInt(),
-                              value == 0 && _add == 0 ? kAddingRatingRange[1] : _add,
+                              value > 0 && _add <= value ? value.toInt() + 50 : (value == 0 && _add == 0 ? kAddingRatingRange[1] : _add),
                             );
                           }
                         : null,
@@ -68,7 +68,7 @@ class _PlayRatingRangeState() extends State<PlayRatingRange> {
                   children: [
                     SizedBox(
                       width: 44.0,
-                      child: Center(child: Text('${_subtract == 0 ? '-' : ''}$_subtract')),
+                      child: Center(child: Text('${_subtract == 0 ? '-' : (_subtract > 0 ? '+' : '')}$_subtract')),
                     ),
                     const SizedBox(width: 8.0),
                     const Text('/'),
@@ -88,9 +88,9 @@ class _PlayRatingRangeState() extends State<PlayRatingRange> {
                     onChangeEnd: isRatingRangeAvailable
                         ? (num value) {
                             widget.onRatingDeltaChange(
-                              value == 0 && _subtract == 0
-                                  ? kSubtractingRatingRange[kSubtractingRatingRange.length - 2]
-                                  : _subtract,
+                              _subtract > 0 && value <= _subtract
+                                  ? 0
+                                  : (value == 0 && _subtract == 0 ? -50 : _subtract),
                               value.toInt(),
                             );
                           }
