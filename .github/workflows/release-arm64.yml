@@ -21,7 +21,7 @@ jobs:
         run: |
           keytool -genkeypair -keystore android/app/release.jks -alias key -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=fathy"
           printf "storeFile=release.jks\nkeyAlias=key\nstorePassword=123456\nkeyPassword=123456\n" > android/key.properties
-      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
+      - run: flutter build apk --release --dart-define=LICHESS_HOST=lichess.org --split-per-abi --target-platform android-arm64
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: lichess-release-arm64
